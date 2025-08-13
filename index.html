@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Study Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f3f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            background-color: #0074cc;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 20px;
+            color: #0074cc;
+        }
+
+        #moduleContainer {
+            margin-top: 10px;
+        }
+
+        #moduleContainer div {
+            background-color: #fff;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 5px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+        }
+
+        #remainingHoursContainer {
+            margin-top: 20px;
+        }
+
+        #remainingHoursContainer div {
+            background-color: #fff;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #0074cc;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005ea4;
+        }
+    </style>
+</head>
+<body>
+    <h1>Study Tracker</h1>
+
+    <h2>Add Modules</h2>
+
+    <div id="moduleContainer">
+        <form method="post" action="process.php" id="moduleForm">
+            <form action="process.php" method="post" onsubmit="return validateForm()">
+            <label for="moduleCode">Module Code:</label>
+            <input type="text" name="moduleCode" placeholder="Module Code">
+            <label for="moduleName">Module Name:</label>
+            <input type="text" name="moduleName" placeholder="Module Name">
+            <label for="moduleCredits">Number of Credits:</label>
+            <input type="number" name="moduleCredits" placeholder="Credits">
+            <label for="classHours">Class Hours per Week:</label>
+            <input type="number" name="class_hours" id="class_hours">
+            <button type="submit">Add Module</button>
+        </form>
+    </div>
+
+    <h2>Semester Details</h2>
+    <!-- Weeks and start date input fields -->
+    <form method="post" action="process.php">
+        <label for="semesterWeeks">Number of Weeks:</label>
+        <input type="number" name="semesterWeeks" placeholder="Enter number of weeks">
+
+        <label for="semesterStartDate">Start Date:</label>
+        <input type="date" name="semesterStartDate">
+
+        <button type="submit">Save Semester Details</button>
+    </form>
+
+    <h2>Record Study Hours</h2>
+    <!-- Study hours input fields -->
+    <form method="post" action="process.php" id="studyHoursForm">
+        <label for="moduleID">Select Module:</label>
+        <select name="moduleID">
+            <!-- Add options for modules dynamically using PHP -->
+            
+
+        </select>
+
+        <label for="studyDate">Study Date:</label>
+        <input type="date" name="studyDate">
+
+        <label for="studyHours">Study Hours:</label>
+        <input type="number" name="studyHours" placeholder="Enter study hours">
+
+        <button type="submit">Record Study Hours</button>
+    </form>
+
+    <h2>Remaining Study Hours</h2>
+    <div id="remainingHoursContainer">
+        <!-- Display the remaining study hours here dynamically using PHP -->
+        
+    </div>
+
+    <a href="index.html">Back to Home</a>
+</body>
+</html>
